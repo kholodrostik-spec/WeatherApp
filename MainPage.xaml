@@ -1,7 +1,123 @@
-<?xml version='1.0' encoding='utf-8' ?>
-<ContentPage xmlns='http://schemas.microsoft.com/dotnet/2021/maui'
-             xmlns:x='http://schemas.microsoft.com/winfx/2009/xaml'
-             x:Class='WeatherApp.MainPage'
-             Title='Now'>
-    <Label Text='WeatherApp' HorizontalOptions='Center' VerticalOptions='Center' />
+<?xml version="1.0" encoding="utf-8" ?>
+
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="WeatherApp.MainPage"
+             Shell.NavBarIsVisible="False"
+             BackgroundColor="#243B55">
+
+    <Grid RowDefinitions="60,*">
+
+        <!-- Toolbar -->
+        <Grid Grid.Row="0"
+              ColumnDefinitions="60,*,60"
+              BackgroundColor="#142437">
+
+            <Button Text="☰"
+                    FontSize="26"
+                    TextColor="White"
+                    BackgroundColor="#142437"/>
+
+            <Label Grid.Column="1"
+                   Text="WeatherApp"
+                   FontSize="22"
+                   TextColor="White"
+                   HorizontalOptions="Center"
+                   VerticalOptions="Center"/>
+
+        </Grid>
+
+        <!-- Main content -->
+        <ScrollView Grid.Row="1">
+
+            <VerticalStackLayout Padding="25"
+                                 Spacing="20">
+
+                <Label x:Name="LocationLabel"
+                       Text="Galway, Ireland"
+                       FontSize="24"
+                       TextColor="White"
+                       HorizontalOptions="Center"/>
+
+                <Label x:Name="TemperatureLabel"
+                       Text="12°C"
+                       FontSize="72"
+                       TextColor="White"
+                       HorizontalOptions="Center"/>
+
+                <Label x:Name="IconLabel"
+                       Text="☁️"
+                       FontSize="100"
+                       HorizontalOptions="Center"/>
+
+                <Label x:Name="DescLabel"
+                       Text="Overcast"
+                       FontSize="26"
+                       TextColor="White"
+                       HorizontalOptions="Center"/>
+
+                <Label x:Name="FeelsLikeLabel"
+                       Text="Feels like 10°C"
+                       FontSize="16"
+                       TextColor="White"
+                       HorizontalOptions="Center"/>
+
+                <!-- Weather information -->
+                <Grid ColumnDefinitions="*,*,*"
+                      BackgroundColor="#142437"
+                      Padding="15">
+
+                    <VerticalStackLayout Grid.Column="0"
+                                         Spacing="8">
+
+                        <Label Text="Humidity"
+                               TextColor="White"
+                               HorizontalOptions="Center"/>
+
+                        <Label x:Name="HumidityLabel"
+                               Text="78%"
+                               FontSize="18"
+                               TextColor="White"
+                               HorizontalOptions="Center"/>
+
+                    </VerticalStackLayout>
+
+                    <VerticalStackLayout Grid.Column="1"
+                                         Spacing="8">
+
+                        <Label Text="Wind"
+                               TextColor="White"
+                               HorizontalOptions="Center"/>
+
+                        <Label x:Name="WindLabel"
+                               Text="14 km/h"
+                               FontSize="18"
+                               TextColor="White"
+                               HorizontalOptions="Center"/>
+
+                    </VerticalStackLayout>
+
+                    <VerticalStackLayout Grid.Column="2"
+                                         Spacing="8">
+
+                        <Label Text="Pressure"
+                               TextColor="White"
+                               HorizontalOptions="Center"/>
+
+                        <Label x:Name="PressureLabel"
+                               Text="1015 hPa"
+                               FontSize="18"
+                               TextColor="White"
+                               HorizontalOptions="Center"/>
+
+                    </VerticalStackLayout>
+
+                </Grid>
+
+            </VerticalStackLayout>
+
+        </ScrollView>
+
+    </Grid>
+
 </ContentPage>
