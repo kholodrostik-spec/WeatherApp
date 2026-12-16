@@ -1,9 +1,10 @@
-﻿namespace WeatherApp;
+namespace WeatherApp;
 
 public partial class AppShell : Shell
 {
-	public AppShell()
-	{
-		InitializeComponent();
-	}
+    public AppShell()
+    {
+        InitializeComponent();
+        Routing.RegisterRoute(nameof(ChangeLocationPage), typeof(ChangeLocationPage));
+    }
 }
