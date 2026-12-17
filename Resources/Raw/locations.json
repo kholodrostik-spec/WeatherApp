@@ -1,0 +1,12 @@
+[
+  { "id": "galway",   "name": "Galway",   "country": "Ireland",        "latitude": 53.2707,  "longitude": -9.0568 },
+  { "id": "dublin",   "name": "Dublin",   "country": "Ireland",        "latitude": 53.3498,  "longitude": -6.2603 },
+  { "id": "cork",     "name": "Cork",     "country": "Ireland",        "latitude": 51.8985,  "longitude": -8.4756 },
+  { "id": "belfast",  "name": "Belfast",  "country": "United Kingdom", "latitude": 54.5973,  "longitude": -5.9301 },
+  { "id": "london",   "name": "London",   "country": "United Kingdom", "latitude": 51.5074,  "longitude": -0.1278 },
+  { "id": "paris",    "name": "Paris",    "country": "France",         "latitude": 48.8566,  "longitude": 2.3522 },
+  { "id": "newyork",  "name": "New York", "country": "USA",            "latitude": 40.7128,  "longitude": -74.0060 },
+  { "id": "tokyo",    "name": "Tokyo",    "country": "Japan",          "latitude": 35.6762,  "longitude": 139.6503 },
+  { "id": "sydney",   "name": "Sydney",   "country": "Australia",      "latitude": -33.8688, "longitude": 151.2093 },
+  { "id": "dnipro",   "name": "Dnipro",   "country": "Ukraine",        "latitude": 48.4647,  "longitude": 35.0462 }
+]
