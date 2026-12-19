@@ -4,16 +4,12 @@
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
     xmlns:local="clr-namespace:WeatherApp"
-    Shell.FlyoutBehavior="Flyout"
-    Shell.BackgroundColor="#142437"
-    Shell.TitleColor="White"
-    Shell.ForegroundColor="White"
-    FlyoutBackgroundColor="#0F1A2E">
+    FlyoutBackgroundColor="{AppThemeBinding Light={StaticResource PageLight}, Dark={StaticResource PageDark}}">
 
     <Shell.FlyoutHeader>
         <VerticalStackLayout Padding="20,40,20,20" Spacing="6">
-            <Label Text="☼" FontSize="48" TextColor="White" HorizontalOptions="Center" />
-            <Label Text="WeatherApp" FontSize="24" TextColor="White" HorizontalOptions="Center" />
+            <Label Text="☼" FontSize="48" HorizontalOptions="Center" />
+            <Label Text="WeatherApp" FontSize="24" HorizontalOptions="Center" />
         </VerticalStackLayout>
     </Shell.FlyoutHeader>
 
