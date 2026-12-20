@@ -1,24 +1,102 @@
+using WeatherApp.Helpers;
+using WeatherApp.Models;
+using WeatherApp.Services;
+
 namespace WeatherApp;
 
 public partial class MainPage : ContentPage
 {
+    private bool _isLoading;
+
     public MainPage()
     {
         InitializeComponent();
         ApplyBackground();
     }
 
-    protected override void OnAppearing()
+    protected override async void OnAppearing()
     {
         base.OnAppearing();
         ApplyBackground();
         Application.Current!.RequestedThemeChanged += OnThemeChanged;
+
+        await LoadAsync(forceRefresh: false);
     }
 
     protected override void OnDisappearing()
     {
         base.OnDisappearing();
         Application.Current!.RequestedThemeChanged -= OnThemeChanged;
+    }
+
+    private async Task LoadAsync(bool forceRefresh)
+    {
+        if (_isLoading) return;
+        SetLoading(true);
+
+        try
+        {
+            await LocationCatalog.LoadAsync();
+
+            string id = Preferences.Default.Get(
+                "last_location_id", SettingsService.Instance.Current.DefaultLocationId);
+            LocationModel location = LocationCatalog.Find(id);
+
+            ForecastResult result =
+                await ForecastRepository.Instance.GetAsync(location, forceRefresh);
+
+            Show(location, result);
+            Preferences.Default.Set("last_location_id", location.Id);
+            ErrorLabel.IsVisible = false;
+        }
+        catch (HttpRequestException)
+        {
+            ShowError("No internet connection and no saved forecast for this location.");
+        }
+        catch (Exception ex)
+        {
+            ShowError(ex.Message);
+        }
+        finally
+        {
+            SetLoading(false);
+        }
+    }
+
+    private void Show(LocationModel location, ForecastResult result)
+    {
+        CurrentDto c = result.Data.Current;
+
+        LocationLabel.Text = $"⌖ {location.Name}, {location.Country}";
+        TemperatureLabel.Text = UnitFormatter.Temperature(c.Temperature);
+        IconLabel.Text = WeatherCodeHelper.Icon(c.Code);
+        DescLabel.Text = WeatherCodeHelper.Description(c.Code);
+        FeelsLikeLabel.Text = $"Feels like {UnitFormatter.Temperature(c.FeelsLike)}";
+
+        HumidityLabel.Text = $"{c.Humidity}%";
+        WindLabel.Text = UnitFormatter.Wind(c.Wind);
+        PressureLabel.Text = $"{c.Pressure:0} hPa";
+
+        int? rainToday = result.Data.Daily.PrecipitationProbabilityMax.FirstOrDefault();
+        RainLabel.Text = rainToday is null ? "–" : $"{rainToday}%";
+
+        BindableLayout.SetItemsSource(DaysLayout, ForecastDayBuilder.Build(result.Data));
+
+        UpdatedLabel.Text = result.UpdatedText;
+    }
+
+    private void SetLoading(bool loading)
+    {
+        _isLoading = loading;
+        LoadingIndicator.IsRunning = loading;
+        LoadingIndicator.IsVisible = loading;
+        RefreshButton.IsEnabled = !loading;
+    }
+
+    private void ShowError(string message)
+    {
+        ErrorLabel.Text = message;
+        ErrorLabel.IsVisible = true;
     }
 
     private void OnThemeChanged(object? sender, AppThemeChangedEventArgs e)
@@ -51,5 +129,15 @@ public partial class MainPage : ContentPage
     private async void Search_Clicked(object? sender, EventArgs e)
     {
         await Shell.Current.GoToAsync(nameof(ChangeLocationPage));
+    }
+
+    private async void Refresh_Clicked(object? sender, EventArgs e)
+    {
+        await LoadAsync(forceRefresh: true);
+    }
+
+    private async void Credit_Tapped(object? sender, TappedEventArgs e)
+    {
+        await Launcher.Default.OpenAsync("https://open-meteo.com/");
     }
 }

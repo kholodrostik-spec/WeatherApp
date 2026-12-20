@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:models="clr-namespace:WeatherApp.Models"
              x:Class="WeatherApp.MainPage"
              Shell.NavBarIsVisible="False">
 
@@ -27,65 +28,91 @@
         </Grid>
 
         <ScrollView Grid.Row="1">
-            <VerticalStackLayout Padding="25" Spacing="18">
+            <VerticalStackLayout Padding="25" Spacing="16">
 
-                <Label Text="⌖ Galway, IE" FontSize="24" HorizontalOptions="Center" />
-                <Label Text="12°C" FontSize="72" HorizontalOptions="Center" />
-                <Label Text="☁" FontSize="100" HorizontalOptions="Center" />
-                <Label Text="Overcast" FontSize="26" HorizontalOptions="Center" />
-                <Label Text="Feels like 10°C" FontSize="16" HorizontalOptions="Center" />
+                <ActivityIndicator x:Name="LoadingIndicator" IsRunning="False" IsVisible="False" />
+                <Label x:Name="ErrorLabel" IsVisible="False" HorizontalOptions="Center"
+                       HorizontalTextAlignment="Center"
+                       TextColor="{AppThemeBinding Light=#B3261E, Dark=#FFB4AB}" />
+
+                <Label x:Name="LocationLabel" Text="⌖ –" FontSize="24" HorizontalOptions="Center" />
+                <Label x:Name="TemperatureLabel" Text="--" FontSize="72" HorizontalOptions="Center" />
+                <Label x:Name="IconLabel" Text="" FontSize="100" HorizontalOptions="Center" />
+                <Label x:Name="DescLabel" Text="" FontSize="26" HorizontalOptions="Center" />
+                <Label x:Name="FeelsLikeLabel" Text="" FontSize="16" HorizontalOptions="Center" />
 
                 <Border Style="{StaticResource Card}" Padding="15">
-                    <Grid ColumnDefinitions="*,*,*">
+                    <Grid ColumnDefinitions="*,*,*,*">
                         <VerticalStackLayout Grid.Column="0" Spacing="6">
-                            <Label Text="☂" FontSize="22" HorizontalOptions="Center" />
-                            <Label Text="78%" FontSize="18" HorizontalOptions="Center" />
+                            <Label Text="%" FontSize="22" HorizontalOptions="Center" />
+                            <Label x:Name="HumidityLabel" Text="–" FontSize="16" HorizontalOptions="Center" />
                             <Label Text="Humidity" FontSize="12" HorizontalOptions="Center" />
                         </VerticalStackLayout>
                         <VerticalStackLayout Grid.Column="1" Spacing="6">
                             <Label Text="≋" FontSize="22" HorizontalOptions="Center" />
-                            <Label Text="14 km/h" FontSize="18" HorizontalOptions="Center" />
+                            <Label x:Name="WindLabel" Text="–" FontSize="16" HorizontalOptions="Center" />
                             <Label Text="Wind" FontSize="12" HorizontalOptions="Center" />
                         </VerticalStackLayout>
                         <VerticalStackLayout Grid.Column="2" Spacing="6">
                             <Label Text="⊚" FontSize="22" HorizontalOptions="Center" />
-                            <Label Text="1015 hPa" FontSize="18" HorizontalOptions="Center" />
+                            <Label x:Name="PressureLabel" Text="–" FontSize="16" HorizontalOptions="Center" />
                             <Label Text="Pressure" FontSize="12" HorizontalOptions="Center" />
+                        </VerticalStackLayout>
+                        <VerticalStackLayout Grid.Column="3" Spacing="6">
+                            <Label Text="☂" FontSize="22" HorizontalOptions="Center" />
+                            <Label x:Name="RainLabel" Text="–" FontSize="16" HorizontalOptions="Center" />
+                            <Label Text="Rain today" FontSize="12" HorizontalOptions="Center" />
                         </VerticalStackLayout>
                     </Grid>
                 </Border>
 
-                <Label Text="Today" FontSize="22" />
-                <Grid ColumnDefinitions="*,*,*,*" ColumnSpacing="10">
-                    <Border Style="{StaticResource Card}" Padding="10" Grid.Column="0">
-                        <VerticalStackLayout Spacing="6">
-                            <Label Text="Now" HorizontalOptions="Center" />
-                            <Label Text="☁" FontSize="28" HorizontalOptions="Center" />
-                            <Label Text="12°C" HorizontalOptions="Center" />
-                        </VerticalStackLayout>
-                    </Border>
-                    <Border Style="{StaticResource Card}" Padding="10" Grid.Column="1">
-                        <VerticalStackLayout Spacing="6">
-                            <Label Text="12:00" HorizontalOptions="Center" />
-                            <Label Text="☁" FontSize="28" HorizontalOptions="Center" />
-                            <Label Text="13°C" HorizontalOptions="Center" />
-                        </VerticalStackLayout>
-                    </Border>
-                    <Border Style="{StaticResource Card}" Padding="10" Grid.Column="2">
-                        <VerticalStackLayout Spacing="6">
-                            <Label Text="15:00" HorizontalOptions="Center" />
-                            <Label Text="☼" FontSize="28" HorizontalOptions="Center" />
-                            <Label Text="14°C" HorizontalOptions="Center" />
-                        </VerticalStackLayout>
-                    </Border>
-                    <Border Style="{StaticResource Card}" Padding="10" Grid.Column="3">
-                        <VerticalStackLayout Spacing="6">
-                            <Label Text="18:00" HorizontalOptions="Center" />
-                            <Label Text="☁" FontSize="28" HorizontalOptions="Center" />
-                            <Label Text="13°C" HorizontalOptions="Center" />
-                        </VerticalStackLayout>
-                    </Border>
-                </Grid>
+                <Label Text="Forecast" FontSize="22" />
+                <Border Style="{StaticResource Card}" Padding="12">
+                    <VerticalStackLayout x:Name="DaysLayout" Spacing="0">
+                        <BindableLayout.ItemTemplate>
+                            <DataTemplate x:DataType="models:ForecastDay">
+                                <Grid ColumnDefinitions="90,40,*,Auto" ColumnSpacing="8" Padding="0,8">
+                                    <Label Text="{Binding DateText}" VerticalOptions="Center" />
+                                    <Label Grid.Column="1" Text="{Binding Icon}" FontSize="24" VerticalOptions="Center" />
+                                    <VerticalStackLayout Grid.Column="2" VerticalOptions="Center">
+                                        <Label Text="{Binding Description}" />
+                                        <Label FontSize="12" TextColor="Gray">
+                                            <Label.Text>
+                                                <MultiBinding StringFormat="{}{0} · {1}">
+                                                    <Binding Path="RainText" />
+                                                    <Binding Path="WindText" />
+                                                </MultiBinding>
+                                            </Label.Text>
+                                        </Label>
+                                    </VerticalStackLayout>
+                                    <VerticalStackLayout Grid.Column="3" VerticalOptions="Center">
+                                        <Label Text="{Binding HighText}" HorizontalOptions="End" />
+                                        <Label Text="{Binding LowText}" FontSize="12" TextColor="Gray" HorizontalOptions="End" />
+                                    </VerticalStackLayout>
+                                </Grid>
+                            </DataTemplate>
+                        </BindableLayout.ItemTemplate>
+                    </VerticalStackLayout>
+                </Border>
+
+                <Label x:Name="UpdatedLabel" FontSize="12" TextColor="Gray" HorizontalOptions="Center" />
+                <Button x:Name="RefreshButton" Text="↻ Refresh"
+                        HorizontalOptions="Center"
+                        Padding="24,10"
+                        CornerRadius="16"
+                        BorderWidth="1"
+                        BackgroundColor="{AppThemeBinding Light=#66FFFFFF, Dark=#40142437}"
+                        BorderColor="{AppThemeBinding Light=#22000000, Dark=#33FFFFFF}"
+                        TextColor="{AppThemeBinding Light=#111111, Dark=White}"
+                        Clicked="Refresh_Clicked" />
+
+                <Label Text="Weather data by Open-Meteo.com" FontSize="12"
+                       TextDecorations="Underline" HorizontalOptions="Center"
+                       TextColor="{AppThemeBinding Light=#1A57B5, Dark=#8AB4F8}">
+                    <Label.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="Credit_Tapped" />
+                    </Label.GestureRecognizers>
+                </Label>
 
             </VerticalStackLayout>
         </ScrollView>
