@@ -4,15 +4,20 @@
              xmlns:models="clr-namespace:WeatherApp.Models"
              x:Class="WeatherApp.ChangeLocationPage"
              Title="Change location">
-    <Grid RowDefinitions="Auto,Auto,*" Padding="16" RowSpacing="8">
+    <Grid RowDefinitions="Auto,Auto,Auto,*" Padding="16" RowSpacing="8">
 
         <SearchBar x:Name="CitySearch" Placeholder="Search city..."
                    BackgroundColor="{AppThemeBinding Light=#E4E8F0, Dark=#1B2A44}"
                    TextChanged="CitySearch_TextChanged" />
 
-        <Label x:Name="StatusLabel" Grid.Row="1" TextColor="Gray" />
+        <Grid Grid.Row="1" ColumnDefinitions="*,Auto" Padding="4,0">
+            <Label Text="★ Favourites only" VerticalOptions="Center" />
+            <Switch x:Name="FavouritesSwitch" Grid.Column="1" Toggled="FavouritesSwitch_Toggled" />
+        </Grid>
 
-        <CollectionView x:Name="LocationList" Grid.Row="2" SelectionMode="Single"
+        <Label x:Name="StatusLabel" Grid.Row="2" TextColor="Gray" />
+
+        <CollectionView x:Name="LocationList" Grid.Row="3" SelectionMode="Single"
                         SelectionChanged="LocationList_SelectionChanged">
             <CollectionView.ItemTemplate>
                 <DataTemplate x:DataType="models:LocationModel">

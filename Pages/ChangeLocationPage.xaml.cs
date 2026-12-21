@@ -24,26 +24,33 @@ public partial class ChangeLocationPage : ContentPage
             return;
         }
 
-        ShowLocations(CitySearch.Text);
+        await ShowLocationsAsync();
     }
 
-    private void ShowLocations(string? filter)
+    private async Task ShowLocationsAsync()
     {
-        string text = (filter ?? "").Trim();
+        string text = (CitySearch.Text ?? "").Trim();
+        bool onlyFavourites = FavouritesSwitch.IsToggled;
+        List<string> favourites = await FavoriteService.Instance.LoadAsync();
 
         List<LocationModel> items = LocationCatalog.All
+            .Where(l => !onlyFavourites || favourites.Contains(l.Id))
             .Where(l => text.Length == 0
                      || l.Name.Contains(text, StringComparison.OrdinalIgnoreCase)
                      || l.Country.Contains(text, StringComparison.OrdinalIgnoreCase))
+            .OrderByDescending(l => favourites.Contains(l.Id))
+            .ThenBy(l => l.Name)
             .ToList();
 
         LocationList.ItemsSource = items;
-        StatusLabel.Text = items.Count == 0 ? "No locations found" : "";
+        StatusLabel.Text = items.Count == 0
+            ? (onlyFavourites ? "No favourites yet" : "No locations found")
+            : "";
     }
 
-    private void CitySearch_TextChanged(object? sender, TextChangedEventArgs e)
+    private async void CitySearch_TextChanged(object? sender, TextChangedEventArgs e)
     {
-        ShowLocations(e.NewTextValue);
+        await ShowLocationsAsync();
     }
 
     private async void LocationList_SelectionChanged(object? sender, SelectionChangedEventArgs e)
@@ -53,5 +60,10 @@ public partial class ChangeLocationPage : ContentPage
 
         Preferences.Default.Set("last_location_id", location.Id);
         await Shell.Current.GoToAsync("..");
+    }
+
+    private async void FavouritesSwitch_Toggled(object? sender, ToggledEventArgs e)
+    {
+        await ShowLocationsAsync();
     }
 }

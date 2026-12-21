@@ -35,7 +35,23 @@
                        HorizontalTextAlignment="Center"
                        TextColor="{AppThemeBinding Light=#B3261E, Dark=#FFB4AB}" />
 
-                <Label x:Name="LocationLabel" Text="⌖ –" FontSize="24" HorizontalOptions="Center" />
+                <HorizontalStackLayout HorizontalOptions="Center" Spacing="4">
+                    <Label x:Name="LocationLabel" Text="⌖ –" FontSize="24" VerticalOptions="Center" />
+                    <Button x:Name="FavouriteButton"
+                            Text="☆"
+                            FontSize="30"
+                            Padding="0"
+                            CornerRadius="0"
+                            BorderWidth="0"
+                            MinimumWidthRequest="44"
+                            MinimumHeightRequest="44"
+                            VerticalOptions="Center"
+                            BackgroundColor="Transparent"
+                            TextColor="{AppThemeBinding Light=#111111, Dark=White}"
+                            SemanticProperties.Description="Add or remove from favourites"
+                            Clicked="Favourite_Clicked" />
+                </HorizontalStackLayout>
+
                 <Label x:Name="TemperatureLabel" Text="--" FontSize="72" HorizontalOptions="Center" />
                 <Label x:Name="IconLabel" Text="" FontSize="100" HorizontalOptions="Center" />
                 <Label x:Name="DescLabel" Text="" FontSize="26" HorizontalOptions="Center" />

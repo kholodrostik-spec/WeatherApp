@@ -7,6 +7,7 @@ namespace WeatherApp;
 public partial class MainPage : ContentPage
 {
     private bool _isLoading;
+    private LocationModel? _location;
 
     public MainPage()
     {
@@ -42,10 +43,15 @@ public partial class MainPage : ContentPage
                 "last_location_id", SettingsService.Instance.Current.DefaultLocationId);
             LocationModel location = LocationCatalog.Find(id);
 
+            _location = location;
+
             ForecastResult result =
                 await ForecastRepository.Instance.GetAsync(location, forceRefresh);
 
             Show(location, result);
+
+            await UpdateFavouriteButtonAsync();
+
             Preferences.Default.Set("last_location_id", location.Id);
             ErrorLabel.IsVisible = false;
         }
@@ -139,5 +145,21 @@ public partial class MainPage : ContentPage
     private async void Credit_Tapped(object? sender, TappedEventArgs e)
     {
         await Launcher.Default.OpenAsync("https://open-meteo.com/");
+    }
+
+    private async Task UpdateFavouriteButtonAsync()
+    {
+        if (_location is null) return;
+
+        bool isFavourite = await FavoriteService.Instance.IsFavouriteAsync(_location.Id);
+        FavouriteButton.Text = isFavourite ? "★" : "☆";
+    }
+
+    private async void Favourite_Clicked(object? sender, EventArgs e)
+    {
+        if (_location is null) return;
+
+        await FavoriteService.Instance.ToggleAsync(_location.Id);
+        await UpdateFavouriteButtonAsync();
     }
 }
