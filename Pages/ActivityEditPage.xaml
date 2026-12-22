@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="WeatherApp.ActivityEditPage"
+             Title="Activity">
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="12">
+
+            <Label Text="Title" FontAttributes="Bold" />
+            <Entry x:Name="TitleEntry" Placeholder="e.g. Hike in Connemara" MaxLength="60" />
+
+            <Label Text="Date" FontAttributes="Bold" />
+            <DatePicker x:Name="DatePick" Format="dd/MM/yyyy" />
+
+            <Label Text="Location" FontAttributes="Bold" />
+            <Picker x:Name="LocationPicker" Title="Select location" />
+
+            <Label Text="Notes" FontAttributes="Bold" />
+            <Editor x:Name="NotesEditor" HeightRequest="120" Placeholder="Optional notes" />
+
+            <Label x:Name="ErrorLabel" IsVisible="False"
+                   TextColor="{AppThemeBinding Light=#B3261E, Dark=#FFB4AB}" />
+
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+                <Button Text="Save" Grid.Column="0"
+                        HorizontalOptions="Center"
+                        BorderWidth="1"
+                        BackgroundColor="{AppThemeBinding Light=#66FFFFFF, Dark=#40142437}"
+                        BorderColor="{AppThemeBinding Light=#22000000, Dark=#33FFFFFF}"
+                        TextColor="{AppThemeBinding Light=#111111, Dark=White}"
+                        Clicked="Save_Clicked" />
+                <Button Text="Cancel" Grid.Column="1"
+                        HorizontalOptions="Center"
+                        BorderWidth="1"
+                        BackgroundColor="{AppThemeBinding Light=#66FFFFFF, Dark=#40142437}"
+                        BorderColor="{AppThemeBinding Light=#22000000, Dark=#33FFFFFF}"
+                        TextColor="{AppThemeBinding Light=#111111, Dark=White}"
+                        Clicked="Cancel_Clicked" />
+            </Grid>
+
+            <Button x:Name="DeleteButton" Text="Delete activity" IsVisible="False"
+                BorderWidth="1"
+                BackgroundColor="{AppThemeBinding Light=#F4E4E7, Dark=#3A2229}"
+                BorderColor="{AppThemeBinding Light=#E2C4CB, Dark=#54343D}"
+                TextColor="{AppThemeBinding Light=#8E2A3F, Dark=#F0B8C4}"
+                Clicked="Delete_Clicked" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
