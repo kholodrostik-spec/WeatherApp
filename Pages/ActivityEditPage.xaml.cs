@@ -8,7 +8,6 @@ public partial class ActivityEditPage : ContentPage
 {
     private bool _loaded;
 
-    // Заповнюється Shell-навігацією, лише коли ми редагуємо наявну активність
     public PlannedActivity? Activity { get; set; }
 
     public ActivityEditPage()
