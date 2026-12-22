@@ -6,5 +6,6 @@ public partial class AppShell : Shell
     {
         InitializeComponent();
         Routing.RegisterRoute(nameof(ChangeLocationPage), typeof(ChangeLocationPage));
+        Routing.RegisterRoute(nameof(ActivityEditPage), typeof(ActivityEditPage));
     }
 }

@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:models="clr-namespace:WeatherApp.Models"
+             x:Class="WeatherApp.PlannerPage"
+             Title="Activity Planner">
+
+    <ContentPage.Resources>
+        <Style x:Key="Card" TargetType="Border">
+            <Setter Property="BackgroundColor" Value="{AppThemeBinding Light=#66FFFFFF, Dark=#40142437}" />
+            <Setter Property="Stroke" Value="{AppThemeBinding Light=#22000000, Dark=#33FFFFFF}" />
+            <Setter Property="StrokeThickness" Value="1" />
+            <Setter Property="StrokeShape" Value="RoundRectangle 16" />
+        </Style>
+    </ContentPage.Resources>
+
+    <Grid RowDefinitions="Auto,Auto,*" Padding="16" RowSpacing="10">
+
+        <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="8">
+            <Label Text="Show completed" VerticalOptions="Center" />
+            <Switch x:Name="ShowCompletedSwitch" Grid.Column="1" IsToggled="True"
+                    Toggled="ShowCompletedSwitch_Toggled" />
+            <Button Text="+ Add" Grid.Column="2"
+                        HorizontalOptions="Center"
+                        Padding="24,10"
+                        CornerRadius="16"
+                        BorderWidth="1"
+                        BackgroundColor="{AppThemeBinding Light=#66FFFFFF, Dark=#40142437}"
+                        BorderColor="{AppThemeBinding Light=#22000000, Dark=#33FFFFFF}"
+                        TextColor="{AppThemeBinding Light=#111111, Dark=White}"
+                        Clicked="Add_Clicked" />
+        </Grid>
+
+        <Label x:Name="StatusLabel" Grid.Row="1" TextColor="Gray" />
+
+        <CollectionView x:Name="ActivityList" Grid.Row="2">
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="models:ActivityForecastView">
+                    <Border Style="{StaticResource Card}" Margin="0,0,0,10" Padding="14"
+                            Opacity="{Binding RowOpacity}">
+                        <Border.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="Row_Tapped" />
+                        </Border.GestureRecognizers>
+
+                        <Grid ColumnDefinitions="Auto,*" ColumnSpacing="10">
+                            <CheckBox IsChecked="{Binding IsCompleted, Mode=OneWay}"
+                                      VerticalOptions="Start"
+                                      CheckedChanged="Completed_CheckedChanged" />
+
+                            <VerticalStackLayout Grid.Column="1" Spacing="4">
+                                <Label Text="{Binding Title}" FontSize="18" FontAttributes="Bold" />
+                                <Label Text="{Binding WhenText}" FontSize="12" TextColor="Gray" />
+                                <Label Text="{Binding ForecastText}" FontSize="14" />
+                                <Label Text="{Binding WarningText, StringFormat='⚠ {0}'}"
+                                       IsVisible="{Binding HasWarning}"
+                                       FontAttributes="Bold"
+                                       TextColor="{AppThemeBinding Light=#B3261E, Dark=#FFB4AB}" />
+                                <Label Text="{Binding Notes}" IsVisible="{Binding HasNotes}"
+                                       FontSize="13" FontAttributes="Italic" />
+                            </VerticalStackLayout>
+                        </Grid>
+                    </Border>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+    </Grid>
+</ContentPage>

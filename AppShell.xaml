@@ -19,6 +19,9 @@
     <FlyoutItem Title="Settings" Route="settings">
         <ShellContent ContentTemplate="{DataTemplate local:SettingsPage}" />
     </FlyoutItem>
+    <FlyoutItem Title="Activity Planner" Route="planner">
+        <ShellContent ContentTemplate="{DataTemplate local:PlannerPage}" />
+    </FlyoutItem>
     <FlyoutItem Title="About" Route="about">
         <ShellContent ContentTemplate="{DataTemplate local:AboutPage}" />
     </FlyoutItem>
