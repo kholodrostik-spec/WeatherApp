@@ -18,10 +18,13 @@
         </Grid>
 
         <Grid ColumnDefinitions="48,*,Auto" Padding="0,16">
+            <Grid.GestureRecognizers>
+                <TapGestureRecognizer Tapped="Units_Tapped" />
+            </Grid.GestureRecognizers>
             <Label Text="°" FontSize="24"  VerticalOptions="Center" />
             <VerticalStackLayout Grid.Column="1" VerticalOptions="Center">
                 <Label Text="Units" FontSize="18"  />
-                <Label Text="Celsius (°C)" TextColor="Gray" />
+                <Label x:Name="UnitsValue" TextColor="Gray" />
             </VerticalStackLayout>
             <Label Grid.Column="2" Text="›" FontSize="28" TextColor="Gray" VerticalOptions="Center" />
         </Grid>
@@ -41,20 +44,15 @@
         <BoxView HeightRequest="1" Color="#33888888" Margin="0,6" />
 
         <Grid ColumnDefinitions="48,*,Auto" Padding="0,16">
+            <Grid.GestureRecognizers>
+                <TapGestureRecognizer Tapped="Refresh_Tapped" />
+            </Grid.GestureRecognizers>
             <Label Text="↻" FontSize="24"  VerticalOptions="Center" />
             <VerticalStackLayout Grid.Column="1" VerticalOptions="Center">
                 <Label Text="Refresh interval" FontSize="18"  />
-                <Label Text="30 minutes" TextColor="Gray" />
+                <Label x:Name="RefreshValue" TextColor="Gray" />
             </VerticalStackLayout>
             <Label Grid.Column="2" Text="›" FontSize="28" TextColor="Gray" VerticalOptions="Center" />
-        </Grid>
-
-        <BoxView HeightRequest="1" Color="#33888888" Margin="0,6" />
-
-        <Grid ColumnDefinitions="48,*,Auto" Padding="0,16">
-            <Label Text="◉" FontSize="24"  VerticalOptions="Center" />
-            <Label Grid.Column="1" Text="Use device location" FontSize="18"  VerticalOptions="Center" />
-            <Switch Grid.Column="2" IsToggled="True" />
         </Grid>
 
     </VerticalStackLayout>

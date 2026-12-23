@@ -4,7 +4,8 @@ namespace WeatherApp.Services;
 
 public sealed class ForecastRepository
 {
-    private static readonly TimeSpan CacheLifetime = TimeSpan.FromMinutes(30);
+    private static TimeSpan CacheLifetime =>
+        TimeSpan.FromMinutes(Preferences.Default.Get("RefreshMinutes", 30));
     private static readonly TimeSpan MinimumRefreshGap = TimeSpan.FromMinutes(1);
 
     private readonly OpenMeteoService _api = new();
